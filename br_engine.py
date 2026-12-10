@@ -1,10 +1,3 @@
-# ==============================================================================
-#  HASIB X GLORY — BR Rank Glory engine  (readable source)
-#  Maintained by : HASIB X GLORY  |  TG @hasib_coder
-#  Origin        : decoded from the original protected br_engine.py
-#                  (original engine author credit: @Itz_Jahid_X — kept here for attribution)
-#  Notes         : all data files follow the DATA_DIR environment variable.
-# ==============================================================================
 import sys, asyncio, httpx, random, json, socket, struct, time, os, uuid, threading
 import itertools, secrets, traceback, base64, collections, math
 import requests, hmac, string, hashlib
@@ -44,11 +37,11 @@ from Crypto.Util.Padding import pad
 from protobuf_decoder.protobuf_decoder import Parser
 from message_ids import MESSAGE_ID_TO_NAME
 try:
-    import HASIBTeam_pb2 as HASIB_XT
-    import HASIBFF_pb2 as HASIB_X
+    import JXETeam_pb2 as JXE_XT
+    import JXEFF_pb2 as JXE_X
 except ImportError:
-    import HASIB_XT
-    import HASIB_X
+    import JXE_XT
+    import JXE_X
 import thunderFF_pb2
 try:
     import reqClan_pb2
@@ -113,13 +106,12 @@ REGION_LANG = {'ME': 'ar', 'IND': 'hi', 'ID': 'id', 'VN': 'vi', 'TH': 'th', 'BD'
 WEB_HOST = '0.0.0.0'
 WEB_PORT = 20333
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.environ.get('DATA_DIR') or CURRENT_DIR
-ACCOUNTS_FILE = os.path.join(DATA_DIR, 'accounts.json')
-TOKEN_CACHE_FILE = os.path.join(DATA_DIR, 'token_cache.json')
-DEVICES_FILE = os.path.join(DATA_DIR, 'devices.json')
-CLAN_STATE_FILE = os.path.join(DATA_DIR, 'clan_state.json')
-GLORY_FILE = os.path.join(DATA_DIR, 'glory.json')
-TEAMS_DIR = os.path.join(DATA_DIR, 'teams')
+ACCOUNTS_FILE = os.path.join(CURRENT_DIR, 'accounts.json')
+TOKEN_CACHE_FILE = os.path.join(CURRENT_DIR, 'token_cache.json')
+DEVICES_FILE = os.path.join(CURRENT_DIR, 'devices.json')
+CLAN_STATE_FILE = os.path.join(CURRENT_DIR, 'clan_state.json')
+GLORY_FILE = os.path.join(CURRENT_DIR, 'glory.json')
+TEAMS_DIR = os.path.join(CURRENT_DIR, 'teams')
 TOKEN_CACHE_TTL = 21600
 START_MATCH_INTERVAL = 0.15
 NEW_MATCH_DELAY = 0.005
@@ -216,6 +208,7 @@ GEN_Akey = GEN_Hkey.encode()
 GEN_SharedCookie = 'datadome=nmP601L~4DvFBNemgIhE2d3Y~tR68_GHUaV8WhUdKLhjg74S_YsRWpOCnYL8cNtz58Olr_SEm1GSttQImpJO1j15k2AGGY~bFDp0hfrk6p0Dv_JZSGXJUGhhY_QsQ~5H'
 GEN_UserAgents = ['GarenaMSDK/4.0.44(Redmi Note 12 Pro;Android 13;bn;BD;app 1.132.21 2019121229;)', 'GarenaMSDK/4.0.44(Samsung SM-M135F;Android 13;bn;BD;app 1.132.21 2019121229;)', 'GarenaMSDK/4.0.44(Realme RMX3630;Android 12;bn;BD;app 1.132.21 2019121229;)', 'GarenaMSDK/4.0.44(Vivo V2149;Android 13;en;BD;app 1.132.21 2019121229;)', 'GarenaMSDK/4.0.44(OnePlus CPH2411;Android 13;en;BD;app 1.132.21 2019121229;)']
 GEN_GgreBlob = bytes.fromhex('47475245010101006d020000b260ee08e1f86b4c57f9c70f86bba26ed5d1436bcf52e142db3249d905eded757764991ca31a8373cdd26eab91b80f3f1f6f262f4f10b895d7b6937ddba30a27197453890e9da49373f736c679b8254e2f8e1623e91084a5fdd5374fe478ff99e010834553fddeb0bec4018d142e49df9bb236675b67e852f92a43586f7a7d4d0d7a197a1d4da32714dab4d069ad53214e2c33b3877420a12459738c4c619cbd815fa878bbd104776bb3e1ac7818d5397b04a666ac57f682763ff2df31bc2f846ddc7904f3dce1bda0c4b01f9698e9166f98c84f92640abe3f6317834a42e5c12573b46842c1a6ea8fe6ca9c006dca48a2087e1f983dfb5692771e4a0b15b337ad669b1d08b40862b176bace5331b49a767375b1a8469012aa70a67b55fe71b72478201d0b3ac7269c064c960361e92ee7ba8a42cc6b582bf9b965fb388fa9172ad44c4b073ac23c02080a6bcd106b691ffdf4c7cf71e42f2063fcf196e9bddc5e85be1fe5048eb1b31b460efbb46d76195eef9904c4cba326f2e17ff51fec17dd965aa06dadd4ab07d6966e4a7c38e8afd66dfde56c872bb87516a8f7313c797e4d80e5ad4a5f7afad95c1e0449254adae052e71a3fb98399f93ab30848e0d23252dd45e6fd41bc5fa7303dfb846a8fd713a0032a0b0ae96dfba1bbe41d20abd8099e2cb7fccc329d25bd153029139ef05d090a5093ea557693c0a8d491395b8a23ca844b3887dd5dfc29ac06f4b9be87883a793211b973465e2644c4f5de02b8ab01571401203fc2740423826858cc6da0194c195d27aac4ec4b9d23d506c1501d06440aca3fc180926d75d4a004d3dff21eb4ea1e8c86e6c9627248eff953e1d192d5c8efc006a7e512388ef2ebdb72ee3ad42d719f28e8f994e12ebf4c79f2ffe3abd7408ccd2236a7b89b2606247a732c10c4')
+GEN_LoginDataApi = 'http://148.113.25.200:2849/getlogindata'
 
 def _gen_veraddr():
     r = httpx.get('https://version.ggwhitehawk.com/live/ver.php', params={'version': '1.132.21', 'lang': 'bn', 'device': 'android', 'channel': 'android', 'appstore': 'googleplay', 'region': 'BD', 'whitelist_version': '1.3.0', 'whitelist_sp_version': '1.0.0'}, timeout=15, verify=False)
@@ -224,7 +217,7 @@ def _gen_veraddr():
     Ver = d['latest_release_version']
     LoginBp = d['server_url'].replace('https://', '').replace('http://', '').rstrip('/')
     return (Ver, Ob, LoginBp)
-GEN_NAME_PREFIX = 'HASIB_'
+GEN_NAME_PREFIX = 'JXE_'
 
 def _gen_name():
     chars = string.ascii_lowercase + string.digits
@@ -311,6 +304,13 @@ def _gen_majreg(nick, access_tok, open_id, pwd, host, ob):
     Hdr = {'User-Agent': GEN_UaUnity, 'Accept': '*/*', 'Accept-Encoding': 'deflate, gzip', 'Authorization': 'Bearer', 'X-GA': 'v1 1', 'X-GA-SV': str(int(time.time())), 'ReleaseVersion': GEN_ReleaseVer, 'Content-Type': 'application/x-www-form-urlencoded', 'X-Unity-Version': GEN_uVer, 'Host': host, 'Connection': 'Keep-Alive'}
     return requests.post(Url, headers=Hdr, data=Payload, verify=False, timeout=25)
 
+def _gen_check_active(uid, pwd):
+    try:
+        r = requests.get(GEN_LoginDataApi, params={'uid': uid, 'pass': pwd}, timeout=20, verify=False)
+        return r.json()
+    except Exception:
+        return {}
+
 def _gen_save_account(uid, pwd):
     filename = ACCOUNTS_FILE
     accounts = []
@@ -380,6 +380,7 @@ async def auto_generate_accounts(count=4):
             print_error(f'[{i + 1}/{count}] login fail')
     print_success(f'GEN done: {saved}/{count} saved')
     return saved
+
 _FILE_WRITE_LOCK = threading.Lock()
 _IS_LOW_CORE_ENV = (os.cpu_count() or 2) <= 2 or os.path.exists('/data/data/com.termux')
 
@@ -461,6 +462,7 @@ def _make_ipv4_http_client() -> httpx.AsyncClient:
         return httpx.AsyncClient(verify=False, timeout=10.0, limits=lim, transport=tr)
     except Exception:
         return httpx.AsyncClient(verify=False, timeout=10.0, limits=lim)
+
 client = _make_ipv4_http_client()
 
 async def resolve_host_cloudflare(hostname, fallback_tcp: bool=False):
@@ -483,7 +485,10 @@ async def resolve_host_cloudflare(hostname, fallback_tcp: bool=False):
             return ip
     except Exception:
         pass
-    for doh_url, doh_hdrs in ((f'https://1.1.1.1/dns-query?name={h}&type=A', {'accept': 'application/dns-json', 'Host': 'cloudflare-dns.com'}), (f'https://8.8.8.8/resolve?name={h}&type=A', {'accept': 'application/json'})):
+    for doh_url, doh_hdrs in (
+        (f'https://1.1.1.1/dns-query?name={h}&type=A', {'accept': 'application/dns-json', 'Host': 'cloudflare-dns.com'}),
+        (f'https://8.8.8.8/resolve?name={h}&type=A', {'accept': 'application/json'}),
+    ):
         try:
             r = await client.get(doh_url, headers=doh_hdrs, timeout=2.5)
             if r.status_code == 200:
@@ -537,7 +542,7 @@ def _pb(tag, t, color=Colors.WHITE):
         if not isinstance(bot_state, _StubState):
             return
         t_str = datetime.now().strftime('%H:%M:%S')
-        print(f'{color}[{t_str}] [HASIB{tag}] {t}{Colors.RESET}', flush=True)
+        print(f'{color}[{t_str}] [JXE{tag}] {t}{Colors.RESET}', flush=True)
     except Exception:
         pass
 
@@ -649,7 +654,7 @@ async def _trigger_squad_restart(ts: dict, reason: str='Squad restart'):
         if ev is not None:
             ev.set()
     await _team_member_reset(keep_leader=False, ts=ts)
-    print_warning(f'[SQUAD] {reason} (cycle #{ts['epoch']})')
+    print_warning(f"[SQUAD] {reason} (cycle #{ts['epoch']})")
 _team_state = _new_team_state()
 _team_states: Dict[str, dict] = {'default': _team_state}
 
@@ -779,7 +784,7 @@ def cache_get(uid):
                         if str(a.get('uid')) == str(uid):
                             jwt = a.get('jwt_token') or a.get('token')
                             if jwt:
-                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or 'HᗩՏiB', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': 'OB55', 'client_version': '1.132.21', 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'JXE_{str(uid)[-4:]}', 'region': a.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': 'OB55', 'client_version': '1.132.21', 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                 cache[str(uid)] = e
                                 break
             except Exception:
@@ -797,7 +802,7 @@ def cache_get(uid):
                                     if str(a.get('uid')) == str(uid):
                                         jwt = a.get('jwt_token') or a.get('token')
                                         if jwt:
-                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or 'HᗩՏiB', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': 'OB55', 'client_version': '1.132.21', 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
+                                            e = {'account_id': int(a.get('account_id') or uid), 'nickname': a.get('nickname') or a.get('name') or f'JXE_{str(uid)[-4:]}', 'region': tdata.get('region', 'BD'), 'level': int(a.get('level', 2) or 2), 'exp': int(a.get('exp', 48) or 48), 'likes': 0, 'token': jwt, 'server_time': int(a.get('server_time') or time.time()), 'aes_ak': bytes.fromhex(a['aes_ak']) if a.get('aes_ak') and isinstance(a['aes_ak'], str) else a.get('aes_ak') or AES_KEY, 'iv_i': bytes.fromhex(a['iv_i']) if a.get('iv_i') and isinstance(a['iv_i'], str) else a.get('iv_i') or AES_IV, 'functional_addrs': a.get('functional_addrs') or '202.81.106.94:39699', 'informational_addrs': a.get('informational_addrs') or '202.81.106.13:39801', 'release_version': 'OB55', 'client_version': '1.132.21', 'server_url': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_host': a.get('server_url') or 'https://clientbp.ppmainecoonghj.com', 'login_payload_data': b'', 'auth_type': 'guest', 'auth_uid': str(uid), 'auth_password': a.get('password', ''), 'access_token': a.get('access_token', ''), 'cached_at': time.time()}
                                             cache[str(uid)] = e
                                             break
                                 if e:
@@ -876,7 +881,7 @@ def _update_cache_profile(data, level, exp):
         if data.get('auth_uid'):
             keys.append(str(data['auth_uid']))
         if data.get('auth_token'):
-            keys.append(f'tok_{data['auth_token'][:20]}')
+            keys.append(f"tok_{data['auth_token'][:20]}")
         if not keys:
             return
         cache = _load_token_cache()
@@ -1258,18 +1263,18 @@ _BRR_14_3 = '7e585b531407064e5c060f5c545605510454060e0f565a0855000f5700035a53050
 _BRR_14_7 = '1c07444b420505050507161c627f716373697b5f547150535453'
 _BRR_14_11 = 'bbSQ68RnTqvPAtV2KyoVlUpGpMXJXdsTiFVIfJ+7BSOgmZQUjUvIfl0abSNF8A1HaobXTtLCKIlke271rUesYIqWs6tBxcqptWSENyp+OpIiHEebgPPkp8mJfTKx7/xyTOd5+r5nUtDiWOsvk4x70kFRzYYsXslFyxgcs7i+Gd8pistEh4oIKBhK/pqObAPonP2MRfykXVlwr2aqYNWaiKvwg160yg5QMrxBhKPEktDUEREOLOOqTn7BgyPCchOSmO3O8665pTjHzZx4wKV+Hz7KcuPNqZMWBrsFwcw8/eACZfvSWDZKhXivvchspGQatFjdQV83z+czsP+ALOPx2Rvf1Yw1LAp5PgOw2clCOQ9hOxyyv8mq4RDK1cJDGOT/L8xrv08eZpExjA7g5P6uf0B8To3U8sKTKHevbdoRAC/lUfWL9PaS6jLp9cN9VLgpe1/xpLkc8dw9X4PpGswKOeeuR2Vm8oX15lhOWj3oLMfzgXssimHxrAQrRG/nHre5Nn4cXhnA/MAG3SrDErspw+lquHeq4ZGjUpxo+fjKk2SymcYgAO2RW0IsyV9b9vJ5j771OZd2PJs05ThGtVgFA/hWg/tAmYv5S0y4y52b1AOiaqtkmp6HNjguqYIaE90v5uOmlBOBeMwMD/Lb3mRs9vQRTZNxN3nsQ/2FZwMbt52n3pUNmSvfLyacmJ1nZy2LDTIXAbRXgk561x4='
 
-def hasib_br_create_team(key, iv, game_version='1.132.21', region='BD'):
+def jxe_br_create_team(key, iv, game_version='1.132.21', region='BD'):
     reg = str(region or 'BD').upper()
     fields = {1: 1, 2: {2: bytes.fromhex('01'), 3: 1, 4: 3, 5: 'en', 8: [{1: 'IDC2', 3: reg}, {1: 'IDC3', 3: reg}, {1: 'IDC1', 3: reg}], 9: 2, 10: bytes.fromhex('01090a0b1219202729'), 11: 1, 13: 1, 14: {1: _BRR_14_1, 2: 181, 3: bytes.fromhex(_BRR_14_3), 4: 'vYY]', 6: 12, 7: bytes.fromhex(_BRR_14_7), 8: str(game_version or '1.132.21'), 9: 6, 10: 1, 11: b'\x03' + _BRR_14_11.encode()}, 19: 329, 21: bytes.fromhex('374f521955'), 24: OB55_MAP_RESOURCES}}
-    return hasib_br_create_packet(hasib_br_create_proto(fields).hex(), _hasib_br_prefix(reg), key, iv)
+    return jxe_br_create_packet(jxe_br_create_proto(fields).hex(), _jxe_br_prefix(reg), key, iv)
 
-def hasib_br_create_proto(fields):
+def jxe_br_create_proto(fields):
     return create_proto(fields)
 
-def hasib_br_create_packet(hex_data, prefix, key, iv):
+def jxe_br_create_packet(hex_data, prefix, key, iv):
     return create_packet(hex_data, prefix, key, iv)
 
-def _hasib_br_prefix(region='BD'):
+def _jxe_br_prefix(region='BD'):
     reg = str(region).upper() if region else 'BD'
     if reg == 'IND':
         return '0514'
@@ -1277,25 +1282,25 @@ def _hasib_br_prefix(region='BD'):
         return '0519'
     return '0515'
 
-def hasib_br_join_match(account_id, group_id, key, iv, region='BD', game_version='1.132.21'):
+def jxe_br_join_match(account_id, group_id, key, iv, region='BD', game_version='1.132.21'):
     reg = str(region or 'BD').upper()
     fields = {1: 4, 2: {1: int(account_id), 3: int(account_id), 4: bytes.fromhex('0107090a0b120f19202729'), 8: 1, 9: {1: '08FBA33B0522052002041B0222220007000C00010004000547E265AE1080779546762514110104076fa2e8770e748c3f6a68ed75000000ff08080500cacfa16d', 2: 235, 3: {14: 80, 11: 86}, 4: '{Y\\R', 6: 13, 7: {2: 4}, 8: str(game_version), 9: 2, 10: 1, 11: '0362625351'}, 10: str(group_id), 11: {1: 'IDC3', 2: 107, 3: reg}, 13: 'en', 16: '374f5219', 20: {1: 21}, 23: 'a_6534489873065906362', 24: 'https://dl-sg-production.freefiremobile.com/', 27: {1: 2, 2: 4}}}
-    return hasib_br_create_packet(hasib_br_create_proto(fields).hex(), _hasib_br_prefix(reg), key, iv)
+    return jxe_br_create_packet(jxe_br_create_proto(fields).hex(), _jxe_br_prefix(reg), key, iv)
 
-def hasib_br_start_match(account_id, key, iv, region='BD'):
+def jxe_br_start_match(account_id, key, iv, region='BD'):
     reg = str(region or 'BD').upper()
     fields = {1: 9, 2: {1: int(account_id), 7: {1: 'IDC3', 2: 410, 3: reg}}}
-    return hasib_br_create_packet(hasib_br_create_proto(fields).hex(), _hasib_br_prefix(reg), key, iv)
+    return jxe_br_create_packet(jxe_br_create_proto(fields).hex(), _jxe_br_prefix(reg), key, iv)
 
-def hasib_br_get_team(account_id, key, iv):
-    return hasib_br_create_packet(hasib_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), '0515', key, iv)
-KaWsAr_create_team = hasib_br_create_team
-KaWsAr_create_proto = hasib_br_create_proto
-KaWsAr_create_packet = hasib_br_create_packet
-_KaWsAr_br_prefix = _hasib_br_prefix
-KaWsAr_join_match = hasib_br_join_match
-KaWsAr_start_match = hasib_br_start_match
-KaWsAr_get_team = hasib_br_get_team
+def jxe_br_get_team(account_id, key, iv):
+    return jxe_br_create_packet(jxe_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), '0515', key, iv)
+KaWsAr_create_team = jxe_br_create_team
+KaWsAr_create_proto = jxe_br_create_proto
+KaWsAr_create_packet = jxe_br_create_packet
+_KaWsAr_br_prefix = _jxe_br_prefix
+KaWsAr_join_match = jxe_br_join_match
+KaWsAr_start_match = jxe_br_start_match
+KaWsAr_get_team = jxe_br_get_team
 _REAL_CLIENT_PROFILE = {8: 'Android OS 14 / API-34 (UP1A.231005.007/E135FXXSEEZE2)', 9: 'Handheld', 12: 1672, 13: 750, 14: '338', 15: 'ARMv7 VFPv3 NEON | 2002 | 8', 16: 3702, 17: 'Mali-G52', 18: 'OpenGL ES 3.2 v1.r38p1-01bet0-mbs2v41_0.6d20ec041e51b2f2d25dfc265586ebe8', 24: 'Handheld', 25: 'samsung SM-E135F', 57: '7428b253defc164018c604a1ebbfebdf', 60: 52037, 61: 5355, 62: 3723, 63: 3, 64: 5483, 65: 52037, 66: 5483, 67: 52037, 74: '/data/app/~~yACsV8QOk9OexgajWQP30A==/com.dts.freefireth-Bi_wPVrrhYM2nYncc29q7Q==/lib/arm', 77: '7428b253defc164018c604a1ebbfebdf|/data/app/~~yACsV8QOk9OexgajWQP30A==/com.dts.freefireth-Bi_wPVrrhYM2nYncc29q7Q==/base.apk', 90: 'Khulna', 91: 'D', 94: 'KqsHT3Yeqo3RLRl8efNiL3aL/1SHwlSrtK0DwNAqdkNBQz70TeVy+icaIwuR3UK4b65Uf3IG5xBFEv0uu+jQZI+rOYCmNCsXjJT4QcZaYgoaaUGG', 96: '{"cur_rate":null,"support_etc2":false}', 104: 53792, 105: 1, 106: 'https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|6b2078db9d22dd98f8e9386a39af8462', 107: DEFAULT_VERCFG_SIGN}
 
 def _pb_encode_ordered(fields: Dict[int, Any]) -> bytes:
@@ -1376,7 +1381,7 @@ async def build_majorlogin_payload(open_id, access_token, platform, client_versi
         return None
 
 async def gl_major_login(payload, login_url, release_version):
-    url = f'{login_url.rstrip('/')}/MajorLogin'
+    url = f"{login_url.rstrip('/')}/MajorLogin"
     req_headers = {'Host': 'loginbp.ppmainecoonghj.com', 'Accept': '*/*', 'Accept-Encoding': 'deflate, gzip', 'Authorization': 'Bearer ', 'Content-Type': 'application/x-www-form-urlencoded', 'ReleaseVersion': f'{release_version}', 'User-Agent': 'UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)', 'X-GA': 'v1 1', 'X-GA-SV': str(int(time.time())), 'X-Unity-Version': '2018.4.12f1'}
     try:
         import aiohttp, ssl
@@ -1434,7 +1439,7 @@ async def gl_major_login(payload, login_url, release_version):
         return None
 
 async def gl_get_login_data(payload, jwt_token, server_url, release_version):
-    url = f'{server_url.rstrip('/')}/GetLoginData'
+    url = f"{server_url.rstrip('/')}/GetLoginData"
     _host = server_url.replace('https://', '').replace('http://', '').split('/')[0] or 'clientbp.ppmainecoonghj.com'
     hdrs = {'Host': _host, 'Accept': '*/*', 'Accept-Encoding': 'deflate, gzip', 'Authorization': f'Bearer {jwt_token}', 'Content-Type': 'application/x-www-form-urlencoded', 'ReleaseVersion': f'{release_version}', 'User-Agent': 'UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)', 'X-GA': 'v1 1', 'X-GA-SV': str(int(time.time())), 'X-Unity-Version': '2018.4.12f1'}
     try:
@@ -1513,7 +1518,7 @@ async def send_majorlogin(data, release_version, server_url):
 
 async def send_getlogin(data, base_url, token, release_version):
     try:
-        url = f'{base_url.rstrip('/')}/GetLoginData'
+        url = f"{base_url.rstrip('/')}/GetLoginData"
         hdrs = headers.copy()
         hdrs['ReleaseVersion'] = release_version
         hdrs['X-GA-SV'] = str(int(time.time()))
@@ -1648,7 +1653,7 @@ BR_HEX = '080112800a0a010110013a110a044944433110aa011a064555524f50453a100a044944
 async def start_game_battle_royale(region, client_version, writer, key, iv):
     packet = bytes.fromhex(BR_HEX)
     try:
-        proto = HASIB_X.StartMatch()
+        proto = JXE_X.StartMatch()
         proto.ParseFromString(packet)
         if hasattr(proto.main, 'region_list') and len(proto.main.region_list) > 0:
             proto.main.region_list[0].region = region
@@ -1671,16 +1676,16 @@ async def start_game_battle_royale(region, client_version, writer, key, iv):
     print_info(f'[BR] search sent ({plen}B) R={reg}')
 
 def _udp_send(loop, sock_or_transport, data: bytes, addr):
-    if hasattr(sock_or_transport, 'sendto') and (not isinstance(sock_or_transport, socket.socket)):
+    if hasattr(sock_or_transport, 'sendto') and not isinstance(sock_or_transport, socket.socket):
         sock_or_transport.sendto(data, addr)
         return None
     return loop.sock_sendto(sock_or_transport, data, addr)
 
 def _sync_has_ssan_zig(n):
-    z = n << 1 & 18446744073709551615
+    z = (n << 1) & 18446744073709551615
     out = bytearray()
     while z >= 128:
-        out.append(z & 127 | 128)
+        out.append((z & 127) | 128)
         z >>= 7
     out.append(z)
     return bytes(out)
@@ -1699,7 +1704,8 @@ def _uleb_raw(n):
             out.append(b)
             break
     return bytes(out)
-_ULEB_SMALL = tuple((_uleb_raw(i) for i in range(4096)))
+
+_ULEB_SMALL = tuple(_uleb_raw(i) for i in range(4096))
 
 def _sync_uleb_encode(n):
     if 0 <= n < 4096:
@@ -1714,7 +1720,7 @@ def _sync_zigzag_encode_signed(n):
         n = int(n)
     except Exception:
         n = 0
-    zz = n << 1 ^ n >> 63
+    zz = (n << 1) ^ (n >> 63)
     if zz < 0:
         zz = -zz
     out = bytearray()
@@ -1735,9 +1741,9 @@ def _sync_tea_enc(v0, v1, k0, k1, k2, k3):
     s = 0
     delta = _DELTA
     for _ in range(_ROUNDS):
-        s = s + delta & 4294967295
-        v0 = v0 + ((v1 << 4 & 4294967295) + k0 & 4294967295 ^ v1 + s & 4294967295 ^ (v1 >> 5) + k1 & 4294967295) & 4294967295
-        v1 = v1 + ((v0 << 4 & 4294967295) + k2 & 4294967295 ^ v0 + s & 4294967295 ^ (v0 >> 5) + k3 & 4294967295) & 4294967295
+        s = (s + delta) & 4294967295
+        v0 = (v0 + ((((v1 << 4) & 4294967295) + k0) & 4294967295 ^ (v1 + s) & 4294967295 ^ ((v1 >> 5) + k1) & 4294967295)) & 4294967295
+        v1 = (v1 + ((((v0 << 4) & 4294967295) + k2) & 4294967295 ^ (v0 + s) & 4294967295 ^ ((v0 >> 5) + k3) & 4294967295)) & 4294967295
     return (v0, v1)
 
 async def tea_enc(v0, v1, k0, k1, k2, k3):
@@ -1745,11 +1751,11 @@ async def tea_enc(v0, v1, k0, k1, k2, k3):
 
 def _sync_tea_dec(v0, v1, k0, k1, k2, k3):
     delta = _DELTA
-    s = delta * _ROUNDS & 4294967295
+    s = (delta * _ROUNDS) & 4294967295
     for _ in range(_ROUNDS):
-        v1 = v1 - ((v0 << 4 & 4294967295) + k2 & 4294967295 ^ v0 + s & 4294967295 ^ (v0 >> 5) + k3 & 4294967295) & 4294967295
-        v0 = v0 - ((v1 << 4 & 4294967295) + k0 & 4294967295 ^ v1 + s & 4294967295 ^ (v1 >> 5) + k1 & 4294967295) & 4294967295
-        s = s - delta & 4294967295
+        v1 = (v1 - ((((v0 << 4) & 4294967295) + k2) & 4294967295 ^ (v0 + s) & 4294967295 ^ ((v0 >> 5) + k3) & 4294967295)) & 4294967295
+        v0 = (v0 - ((((v1 << 4) & 4294967295) + k0) & 4294967295 ^ (v1 + s) & 4294967295 ^ ((v1 >> 5) + k1) & 4294967295)) & 4294967295
+        s = (s - delta) & 4294967295
     return (v0, v1)
 
 async def tea_dec(v0, v1, k0, k1, k2, k3):
@@ -1770,17 +1776,17 @@ def _sync_tea_cbc_encrypt(padded, key_bytes):
         p0, p1 = unpack_2I('<2I', padded, i)
         x0 = p0 ^ pc0
         x1 = p1 ^ pc1
-        v0, v1 = (x0, x1)
+        v0, v1 = x0, x1
         s = 0
         for _ in range(rounds):
-            s = s + delta & M
-            v0 = v0 + ((v1 << 4 & M) + k0 & M ^ v1 + s & M ^ (v1 >> 5) + k1 & M) & M
-            v1 = v1 + ((v0 << 4 & M) + k2 & M ^ v0 + s & M ^ (v0 >> 5) + k3 & M) & M
+            s = (s + delta) & M
+            v0 = (v0 + ((((v1 << 4) & M) + k0) & M ^ (v1 + s) & M ^ ((v1 >> 5) + k1) & M)) & M
+            v1 = (v1 + ((((v0 << 4) & M) + k2) & M ^ (v0 + s) & M ^ ((v0 >> 5) + k3) & M)) & M
         o0 = v0 ^ pi0
         o1 = v1 ^ pi1
         pack_2I('<2I', out, i, o0, o1)
-        pc0, pc1 = (o0, o1)
-        pi0, pi1 = (x0, x1)
+        pc0, pc1 = o0, o1
+        pi0, pi1 = x0, x1
     return bytes(out)
 
 async def tea_cbc_encrypt(padded, key_bytes):
@@ -1797,19 +1803,19 @@ def _sync_tea_cbc_decrypt(body, key_bytes):
     delta = _DELTA
     rounds = _ROUNDS
     M = 4294967295
-    s_init = delta * rounds & M
+    s_init = (delta * rounds) & M
     for i in range(0, n, 8):
         b0, b1 = unpack_2I('<2I', body, i)
         v0 = b0 ^ pi0
         v1 = b1 ^ pi1
         s = s_init
         for _ in range(rounds):
-            v1 = v1 - ((v0 << 4 & M) + k2 & M ^ v0 + s & M ^ (v0 >> 5) + k3 & M) & M
-            v0 = v0 - ((v1 << 4 & M) + k0 & M ^ v1 + s & M ^ (v1 >> 5) + k1 & M) & M
-            s = s - delta & M
+            v1 = (v1 - ((((v0 << 4) & M) + k2) & M ^ (v0 + s) & M ^ ((v0 >> 5) + k3) & M)) & M
+            v0 = (v0 - ((((v1 << 4) & M) + k0) & M ^ (v1 + s) & M ^ ((v1 >> 5) + k1) & M)) & M
+            s = (s - delta) & M
         pack_2I('<2I', out, i, v0 ^ pc0, v1 ^ pc1)
-        pc0, pc1 = (b0, b1)
-        pi0, pi1 = (v0, v1)
+        pc0, pc1 = b0, b1
+        pi0, pi1 = v0, v1
     return bytes(out)
 
 async def tea_cbc_decrypt(body, key_bytes):
@@ -1836,11 +1842,11 @@ def _sync_encode_header(layout, so, cmd, oid, flags, length, k, v80):
         else:
             val = length
         if _FIELD_SIZES[code] == 1:
-            out.append(val & 255 ^ k)
+            out.append((val & 255) ^ k)
         else:
-            v = (val & 65535 ^ v80) & 65535
+            v = ((val & 65535) ^ v80) & 65535
             out.append(v & 255)
-            out.append(v >> 8 & 255)
+            out.append((v >> 8) & 255)
     return bytes(out)
 
 async def encode_header(layout, so, cmd, oid, flags, length, k, v80):
@@ -1850,7 +1856,7 @@ def _sync_crc7_buff(crc, buf):
     c = crc & 127
     tbl = CRC7_TABLE
     for b in buf:
-        c = tbl[(c << 1 ^ b) & 255]
+        c = tbl[((c << 1) ^ b) & 255]
     return c & 127
 
 async def crc7_buff(crc, buf):
@@ -1885,6 +1891,7 @@ def _sync_build_packet(msg_key, layout, so, cmd, oid, flags, content, key, encry
 
 async def build_packet(msg_key, layout, so, cmd, oid, flags, content, key, encrypted=True):
     return _sync_build_packet(msg_key, layout, so, cmd, oid, flags, content, key, encrypted=encrypted)
+
 _LAYOUT_CACHE: Dict[str, Tuple[list, list]] = {}
 
 def _sync_layouts_from_mask(mask):
@@ -1964,6 +1971,7 @@ def _sync_reply_for(frame, key, mask, ack_key=104, ping_key=109, hello_key=91, a
 
 async def reply_for(frame, key, mask, ack_key=104, ping_key=109, hello_key=91, ack_style='short'):
     return _sync_reply_for(frame, key, mask, ack_key=ack_key, ping_key=ping_key, hello_key=hello_key, ack_style=ack_style)
+
 _PROC_T0 = time.monotonic()
 
 async def keepalive_ping(sock, ip, port, key_bytes, mask, stop_event):
@@ -1973,7 +1981,7 @@ async def keepalive_ping(sock, ip, port, key_bytes, mask, stop_event):
     i = 0
     while not stop_event.is_set():
         pk = ping_keys[i % len(ping_keys)]
-        counter = int((time.monotonic() - _PROC_T0) * 1000) + 120000 & 4294967295
+        counter = (int((time.monotonic() - _PROC_T0) * 1000) + 120000) & 4294967295
         pkt = _sync_build_packet(pk, nr, 0, 3, None, 0, struct.pack('<I', counter) + b'\x00\x00', key_bytes, encrypted=False)
         try:
             res = _udp_send(loop, sock, pkt, (ip, port))
@@ -1995,7 +2003,7 @@ def _sync_try_header(buf, layout, k, v80):
         size = _FIELD_SIZES[code]
         if off + size > n:
             return None
-        out[_FIELD_NAMES[code]] = buf[off] ^ k if size == 1 else ((buf[off] | buf[off + 1] << 8) ^ v80) & 65535
+        out[_FIELD_NAMES[code]] = (buf[off] ^ k) if size == 1 else (((buf[off] | (buf[off + 1] << 8)) ^ v80) & 65535)
         off += size
     out['headerLen'] = off
     return out
@@ -2050,12 +2058,12 @@ def _sync_decode_packet(packet, key, mask=None, needed_cmds=None):
         if needed_cmds is not None:
             if cmd not in needed_cmds:
                 return {'kind': kind, 'layout': layout, 'headerLen': hdr_len, 'msgKey': data[0], 'cmd': cmd, 'flags': f['flags'], 'sendOption': f['sendOption'], 'orderId': f.get('orderId'), 'length': f['length'], 'content': b'', 'crcOk': True, 'score': 2, 'total': n}
-            if cmd == MSG_PLAYER_STATE_SYNC and (not f['flags'] & 1):
+            if cmd == MSG_PLAYER_STATE_SYNC and not (f['flags'] & 1):
                 flen = f['length']
                 if flen < 16 or data[hdr_len] != 0 or data[hdr_len + 1] != 2:
                     return {'kind': kind, 'layout': layout, 'headerLen': hdr_len, 'msgKey': data[0], 'cmd': cmd, 'flags': f['flags'], 'sendOption': f['sendOption'], 'orderId': f.get('orderId'), 'length': flen, 'content': b'', 'crcOk': True, 'score': 2, 'total': n}
         if crc_ok is None:
-            crc_ok = data[1] & 127 == _sync_crc7_buff(0, memoryview(data)[2:])
+            crc_ok = (data[1] & 127) == _sync_crc7_buff(0, memoryview(data)[2:])
         body = data[hdr_len:hdr_len + f['length']]
         if f['flags'] & 1:
             if needed_cmds is not None and cmd not in needed_cmds:
@@ -2333,12 +2341,13 @@ def read_varint(data: bytes, offset: int) -> Tuple[int, int]:
         s += 7
     return (r, offset)
 MSG_PLAYER_STATE_SYNC = next((mid for mid, name in MESSAGE_ID_TO_NAME.items() if name == 'UDP_PLAYER_STATE_SYNC'), 2001)
-_ZIGZAG_SMALL = tuple((_sync_uleb_encode((i << 1 ^ i >> 63) & 18446744073709551615) for i in range(-2048, 2048)))
+
+_ZIGZAG_SMALL = tuple(_sync_uleb_encode(((i << 1) ^ (i >> 63)) & 18446744073709551615) for i in range(-2048, 2048))
 
 def _sync_zigzag_encode(n):
     if -2048 <= n < 2048:
         return _ZIGZAG_SMALL[n + 2048]
-    z = (n << 1 ^ n >> 63) & 18446744073709551615
+    z = ((n << 1) ^ (n >> 63)) & 18446744073709551615
     return _sync_uleb_encode(z)
 
 async def zigzag_encode(n):
@@ -2403,7 +2412,7 @@ class MoveState:
                     self.rtt_ms = int((time.time() - sent) * 1000)
 
     def _on_own_state(self, content):
-        if not content or len(content) < 16 or content[0] != 0 or (content[1] != 2):
+        if not content or len(content) < 16 or content[0] != 0 or content[1] != 2:
             return
         try:
             v = read_varints(content)
@@ -2418,6 +2427,7 @@ class MoveState:
         self.server_vel_y = zigzag_decode(v[12])
         self.server_physx_state = v[14]
         self.server_update_seq += 1
+
 _LIVE_UDP_GAMES = 0
 _UDP_NEEDED_CMDS = frozenset((1, 2, 3, 100, 101, 103, 107, MSG_PLAYER_STATE_SYNC))
 
@@ -2433,7 +2443,7 @@ def _adaptive_move_interval() -> float:
 
 def _sync_build_player_state_sync_2001(key_bytes, mask, msg_key, slot, pos, stick, move_input, vel, physx_state, physx_pose, facing, net_tick, counter_ms, ack_order=None):
     body = bytearray()
-    body += _sync_uleb_encode(5 << 24 | int(slot))
+    body += _sync_uleb_encode((5 << 24) | int(slot))
     for value in (*pos, *stick, *move_input, *vel):
         body += _sync_zigzag_encode(int(round(value)))
     body += _sync_uleb_encode(int(physx_state))
@@ -2450,7 +2460,7 @@ def _sync_build_player_state_sync_2001(key_bytes, mask, msg_key, slot, pos, stic
     hdr = bytearray([msg_key & 255, 0])
     hdr += _sync_encode_header(nr, 0, MSG_PLAYER_STATE_SYNC, None, flags, len(body), k, v80)
     if ack_order is not None:
-        a = (int(ack_order) & 65535 ^ v80) & 65535
+        a = ((int(ack_order) & 65535) ^ v80) & 65535
         hdr += bytes([a & 255, a >> 8, k])
     packet = bytearray(hdr) + body
     packet[1] = _sync_crc7_buff(0, memoryview(packet)[2:]) & 127
@@ -2482,7 +2492,7 @@ async def phase_tick_2000_worker(sock, ip, port, key_bytes, mask, state, stop_ev
                 hdr = bytearray([random.choice(AUTO_MOVE_MSG_KEYS) & 255, 0])
                 hdr += _sync_encode_header(nr, 0, 2000, None, flags, len(body), k, v80)
                 if ack_ord is not None:
-                    a = (int(ack_ord) & 65535 ^ v80) & 65535
+                    a = ((int(ack_ord) & 65535) ^ v80) & 65535
                     hdr += bytes([a & 255, a >> 8, k])
                 pkt = bytearray(hdr) + body
                 pkt[1] = _sync_crc7_buff(0, memoryview(pkt)[2:]) & 127
@@ -2586,7 +2596,6 @@ async def auto_move_loop(sock, ip, port, key_bytes, mask, state, stop_event, lab
             return
 
 class _MatchUDPProtocol(asyncio.DatagramProtocol):
-
     def __init__(self, on_pkt, on_err):
         self.on_pkt = on_pkt
         self.on_err = on_err
@@ -2708,12 +2717,14 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 consecutive_resets += 1
                 if ack_state == 'thunder_sharma_sent' and consecutive_resets >= 3 and (time.time() - t0 >= 20.0):
                     wake_event.set()
-                elif consecutive_resets >= 6 and time.time() - t0 >= 20.0:
+                elif consecutive_resets >= 6 and (time.time() - t0 >= 20.0):
                     wake_event.set()
+
         transport, _ = await loop.create_datagram_endpoint(lambda: _MatchUDPProtocol(_on_datagram, _on_udp_err), local_addr=('0.0.0.0', 0))
         raw_udp_sock = transport.get_extra_info('socket')
         if raw_udp_sock:
             optimize_udp_socket(raw_udp_sock)
+
         await asyncio.sleep(bypass_hello_delay())
         hello_tag = f'{account_id}_{random.randint(1000, 9999)}'
         hello = _sync_build_hello_packet(hello_tag, udp_key_bytes, match_code)
@@ -2754,6 +2765,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                     await start_workers()
                 except Exception as e:
                     print_error(f'[MATCH #{match_index}] startup: {e}')
+
         while not local_closed:
             now = time.time()
             if now - t0 > MAX_MATCH_DURATION:
@@ -2774,13 +2786,14 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                     print_warning(f'[MATCH #{match_index}] Handshake timeout')
                     break
             elif ack_state == 'thunder_sharma_sent':
-                if consecutive_resets >= 3 and now - t0 >= 20.0 or now - last_activity > MATCH_IDLE_TIMEOUT:
+                if (consecutive_resets >= 3 and (now - t0 >= 20.0)) or (now - last_activity > MATCH_IDLE_TIMEOUT):
                     reason = f'UDP closed {int(now - t0)}s' if consecutive_resets >= 3 else 'UDP idle'
                     print_success(f'[MATCH #{match_index}] Finished naturally ({reason})')
                     completed = True
                     break
-            elif consecutive_resets >= 6 and now - t0 >= 20.0:
+            elif consecutive_resets >= 6 and (now - t0 >= 20.0):
                 break
+
             wake_event.clear()
             if local_closed:
                 break
@@ -2790,6 +2803,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
                 await asyncio.wait_for(wake_event.wait(), timeout=1.0)
             except asyncio.TimeoutError:
                 pass
+
         if completed:
             try:
                 await add_glory(1)
@@ -2819,7 +2833,7 @@ async def play_game(server_ip_port, thunder, sharma, udp_key, match_code, accoun
         anti_stop.set()
         move_stop.set()
         ping_stop.set()
-        _to_cancel = [t for t in (anti_task, move_task, tick_task, ping_task) if t and (not t.done())]
+        _to_cancel = [t for t in (anti_task, move_task, tick_task, ping_task) if t and not t.done()]
         for t in _to_cancel:
             t.cancel()
         if _to_cancel:
@@ -2953,7 +2967,7 @@ async def _process_social_packet(raw_bytes, account_data, tag='MAIN'):
         own_id = account_data.get('account_id')
         if not (jwt and srv and rel and own_id):
             return
-        url = f'{srv.rstrip('/')}/ConfirmFriendRequest'
+        url = f"{srv.rstrip('/')}/ConfirmFriendRequest"
         fields = {'1': int(target), '2': int(own_id)}
         try:
             payload = bytes.fromhex(encrypt_api(create_proto(fields).hex()))
@@ -3289,6 +3303,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
     conn_opened_at = 0.0
     _tcp_pkt_cache = None
     _tcp_pkt_bytes = bytes.fromhex(current_token) if current_token else b''
+
     _last_pm_refresh = {'t': 0.0}
 
     async def trigger_post_match_refresh():
@@ -3626,7 +3641,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                     if lookup_uid:
                         fresh = cache_get(lookup_uid)
                     if not fresh and current_account_data.get('auth_token'):
-                        fresh = cache_get(f'tok_{current_account_data['auth_token'][:20]}')
+                        fresh = cache_get(f"tok_{current_account_data['auth_token'][:20]}")
                     if not fresh and current_account_data.get('account_id'):
                         fresh = cache_get(str(current_account_data['account_id']))
                     if fresh:
@@ -3636,7 +3651,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                                 if current_account_data.get('auth_uid'):
                                     cache_invalidate(str(current_account_data['auth_uid']))
                                 if current_account_data.get('auth_token'):
-                                    cache_invalidate(f'tok_{current_account_data['auth_token'][:20]}')
+                                    cache_invalidate(f"tok_{current_account_data['auth_token'][:20]}")
                                 if current_account_data.get('account_id'):
                                     cache_invalidate(str(current_account_data['account_id']))
                             except Exception:
@@ -3668,7 +3683,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                             if current_account_data.get('auth_uid'):
                                 cache_invalidate(str(current_account_data['auth_uid']))
                             if current_account_data.get('auth_token'):
-                                cache_invalidate(f'tok_{current_account_data['auth_token'][:20]}')
+                                cache_invalidate(f"tok_{current_account_data['auth_token'][:20]}")
                         except Exception:
                             pass
                         raise ConnectionError('Cache expired')
@@ -4002,7 +4017,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                     if not ts.get('fixed_leader') and ts['leader_uid'] == uid_str:
                         ts['leader_uid'] = min(ts['peers'].keys()) if ts['peers'] else None
                         if DEBUG_TEAM_PACKETS and ts['leader_uid']:
-                            print_info(f'[TEAM] new leader: {ts['leader_uid']}')
+                            print_info(f"[TEAM] new leader: {ts['leader_uid']}")
                 await _team_member_leave(uid_str, ts=ts)
                 raise
             except Exception as e:
@@ -4059,7 +4074,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                     if not ts.get('fixed_leader') and ts['leader_uid'] == uid_str:
                         ts['leader_uid'] = min(ts['peers'].keys()) if ts['peers'] else None
                         if DEBUG_TEAM_PACKETS and ts['leader_uid']:
-                            print_info(f'[TEAM] new leader: {ts['leader_uid']}')
+                            print_info(f"[TEAM] new leader: {ts['leader_uid']}")
                 await _team_member_leave(uid_str, ts=ts)
                 _team_active['flag'] = True
     except asyncio.CancelledError:
@@ -4146,7 +4161,7 @@ def _register_credentials(ad):
         if ad.get('auth_uid'):
             bot_state.account_credentials[str(ad['auth_uid'])] = ad
         if ad.get('auth_token'):
-            bot_state.account_credentials[f'tok_{ad['auth_token'][:20]}'] = ad
+            bot_state.account_credentials[f"tok_{ad['auth_token'][:20]}"] = ad
     except Exception:
         pass
 
@@ -4396,9 +4411,9 @@ async def run_account_worker(ad, label, group_id=None, clan_id=None):
                 while True:
                     await asyncio.sleep(20)
                     try:
-                        _url = f'{ad['server_url'].rstrip('/')}/ConfirmFriendRequest'
+                        _url = f"{ad['server_url'].rstrip('/')}/ConfirmFriendRequest"
                         _pl = bytes.fromhex(encrypt_api(create_proto({'1': int(USER_GAME_UID), '2': int(acc_id)}).hex()))
-                        _hd = {'authorization': f'Bearer {ad['token']}', 'host': ad['server_url'].replace('https://', '').split('/')[0], 'x-ga': 'v1 1', 'content-type': 'application/x-www-form-urlencoded', 'accept-encoding': 'deflate, gzip', 'releaseversion': str(ad.get('release_version', 'OB55')), 'user-agent': 'UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)', 'accept': '*/*', 'x-unity-version': '2018.4.12f1'}
+                        _hd = {'authorization': f"Bearer {ad['token']}", 'host': ad['server_url'].replace('https://', '').split('/')[0], 'x-ga': 'v1 1', 'content-type': 'application/x-www-form-urlencoded', 'accept-encoding': 'deflate, gzip', 'releaseversion': str(ad.get('release_version', 'OB55')), 'user-agent': 'UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)', 'accept': '*/*', 'x-unity-version': '2018.4.12f1'}
                         await client.post(_url, headers=_hd, content=_pl, timeout=8.0)
                     except Exception:
                         pass
@@ -4475,7 +4490,7 @@ async def account_loop_guest(uid, password, region_override=None, clan_override=
             if region_override:
                 ad['region'] = region_override
             if ad.get('account_id'):
-                bot_state.register_account(uid=str(ad['account_id']), nickname=ad.get('nickname', f'Player_{ad['account_id']}'), region=ad.get('region', 'BD'), level=ad.get('level', 1), exp=ad.get('exp', 0), likes=ad.get('likes', 0), token=ad.get('token'), auth_uid=str(uid))
+                bot_state.register_account(uid=str(ad['account_id']), nickname=ad.get('nickname', f"Player_{ad['account_id']}"), region=ad.get('region', 'BD'), level=ad.get('level', 1), exp=ad.get('exp', 0), likes=ad.get('likes', 0), token=ad.get('token'), auth_uid=str(uid))
             await run_account_worker(ad, uid, group_id=group_id, clan_id=clan_override)
             print_warning(f'Session end {uid}, reconnect 0.15s')
             await asyncio.sleep(0.15)
@@ -4526,7 +4541,7 @@ def load_accounts():
 
 async def main():
     global TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, GEN_NAME_PREFIX
-    print_colored('HASIB X GLORY BOT')
+    print_colored('JXE BR RANK GLORY BOT')
     loop = asyncio.get_running_loop()
 
     async def _ask(prompt: str) -> str:
@@ -4556,7 +4571,7 @@ async def main():
     _accs = load_accounts()
     if len(_accs) < TEAM_BOTS:
         _need = TEAM_BOTS - len(_accs)
-        _pfx = await _ask('Bot naam prefix (khali = HASIB_): ')
+        _pfx = await _ask('Bot naam prefix (khali = JXE_): ')
         if _pfx:
             GEN_NAME_PREFIX = _pfx if _pfx.endswith('_') else _pfx + '_'
         print_info(f'[GEN] accounts {len(_accs)}/{TEAM_BOTS} - {_need} naye {GEN_NAME_PREFIX}xxxx accounts ban rahe...')
