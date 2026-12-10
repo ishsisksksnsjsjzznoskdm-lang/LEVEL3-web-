@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HASIB X GLORY — Admin Panel</title>
+<title>JXE GLORY — Admin Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -283,14 +283,13 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
   *{transition-duration:.1s!important}
 }
 </style>
-<link rel="stylesheet" href="/assets/premium.css?v=4">
 </head>
 <body>
 
 <div id="login-screen">
     <div class="login-screen-inner"><div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="/logo.svg" alt=""></div>
+            <div class="lg-ic"><img src="../assets/guild-emblem.png?v=2" alt=""></div>
             <div><div class="lg-title">ADMIN PANEL</div><div class="lg-sub">Master Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
@@ -309,15 +308,15 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="/logo.svg" alt=""></div>
-            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">HASIB X GLORY • Master Control</div></div>
+            <div class="tb-ic"><img src="../assets/guild-emblem.png?v=2" alt=""></div>
+            <div><div class="tb-name">ADMIN PANEL</div><div class="tb-sub">JXE GLORY • Master Control</div></div>
         </div>
         <button class="btn btn-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
     </div>
 
-    <div class="admin-intro"><div><div class="intro-kicker">HASIB X GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+    <div class="admin-intro"><div><div class="intro-kicker">JXE GLORY · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
-    <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#site"><i class="fa-solid fa-palette"></i>Website</a><a href="#pool"><i class="fa-solid fa-robot"></i>Pool</a><a href="#reviews"><i class="fa-solid fa-star"></i>Reviews</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
+    <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
     <!-- Master Quick Controls -->
     <div class="adm-bulk-bar">
@@ -336,55 +335,6 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
         <div class="stat-box"><div class="lbl">Live Matches</div><div class="val" id="st-matches">0</div></div>
         <div class="stat-box"><div class="lbl">Live Glory</div><div class="val" id="st-glory">0</div></div>
         <div class="stat-box"><div class="lbl">Coupons</div><div class="val" id="st-coupons">0</div></div>
-    </div>
-
-    <div class="card section-card" id="site">
-        <div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-palette"></i></div><div class="card-title">Website Settings · Owner</div></div>
-        </div>
-        <div class="card-body" style="padding:16px">
-            <div class="hx-set-grid">
-                <div>
-                    <label style="font-size:11px;font-weight:800;letter-spacing:1.5px">WEBSITE NAME</label>
-                    <input id="site-name" type="text" maxlength="32" placeholder="HASIB X GLORY" style="width:100%;padding:13px 14px;margin-top:6px">
-                    <label style="display:block;margin-top:14px;font-size:11px;font-weight:800;letter-spacing:1.5px">CUSTOM COLOUR</label>
-                    <div style="display:flex;gap:10px;margin-top:6px"><input id="site-accent" type="color" value="#ff1f35" style="width:70px"><button class="hx-btn" type="button" style="padding:0 16px;font-size:11px" onclick="siteClearAccent()">Use preset</button></div>
-                </div>
-                <div>
-                    <label style="font-size:11px;font-weight:800;letter-spacing:1.5px">THEME</label>
-                    <div class="hx-swatches" id="site-swatches"></div>
-                    <div class="hx-prev"><img src="/logo.svg" alt="" id="site-prev-logo"><b id="site-prev-name">HASIB X GLORY</b></div>
-                </div>
-            </div>
-            <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-                <button class="btn" type="button" onclick="saveSite()" style="padding:13px 26px"><i class="fa-solid fa-floppy-disk"></i> Save &amp; Apply</button>
-                <button class="adm-chip-btn" type="button" onclick="loadSite()"><i class="fa-solid fa-rotate-left"></i> Reset form</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="card section-card" id="pool">
-        <div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-robot"></i></div><div class="card-title">Owner Bot Pool</div></div>
-            <div id="pool-stats" style="font-size:12px;font-weight:800;letter-spacing:1px">—</div>
-        </div>
-        <div class="card-body" style="padding:16px">
-            <p style="font-size:12px;opacity:.75;margin-bottom:10px;line-height:1.6">Your own bot accounts. When a user launches a squad, 4 free bots from this pool are used first (no account generation). Bots return to the pool when the squad is deleted. Owner launches are always unlimited &amp; free.</p>
-            <textarea id="pool-text" rows="4" placeholder="uid:password   (one per line)" style="width:100%;padding:12px 14px;font-family:monospace"></textarea>
-            <div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap">
-                <button class="btn" type="button" onclick="poolAdd()" style="padding:12px 22px"><i class="fa-solid fa-plus"></i> Add to pool</button>
-                <button class="adm-chip-btn danger" type="button" onclick="poolClear()"><i class="fa-solid fa-trash"></i> Clear pool</button>
-            </div>
-            <div id="pool-list" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-        </div>
-    </div>
-
-    <div class="card section-card" id="reviews">
-        <div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-star"></i></div><div class="card-title">Reviews</div></div>
-            <div id="rev-total" style="font-size:12px;font-weight:800;letter-spacing:1px">—</div>
-        </div>
-        <div class="card-body" style="padding:16px"><div id="rev-list"></div></div>
     </div>
 
     <div class="card section-card" id="squads">
@@ -520,80 +470,6 @@ button.adm-sm.danger{background:rgba(248,113,113,.1)!important;border-color:rgba
 </div>
 
 <script>
-
-// ---------- Website settings (owner) ----------
-let _siteTheme = "crimson";
-const _themeColors = {crimson:"#ff1f35",rose:"#ff2d6f",orange:"#ff7a1a",gold:"#f5b301",emerald:"#10d98c",cyan:"#18c8ff",blue:"#3b82ff",violet:"#9b5cff"};
-function renderSwatches(){
-    const box = document.getElementById("site-swatches"); if(!box) return;
-    box.innerHTML = Object.keys(_themeColors).map(k =>
-        '<button type="button" class="hx-sw' + (k === _siteTheme ? ' on' : '') + '" title="' + k + '" style="background:' + _themeColors[k] + ';color:' + _themeColors[k] + '" onclick="pickTheme(\'' + k + '\')"></button>').join("");
-}
-function pickTheme(k){ _siteTheme = k; document.getElementById("site-accent").value = _themeColors[k]; renderSwatches(); }
-function siteClearAccent(){ pickTheme(_siteTheme); toast("Preset colour selected"); }
-async function loadSite(){
-    try{
-        const r = await fetch("/api/admin/site"); const d = await r.json();
-        if(!d.ok) return;
-        _siteTheme = d.theme; document.getElementById("site-name").value = d.name;
-        document.getElementById("site-accent").value = d.accent || _themeColors[d.theme] || "#ff1f35";
-        document.getElementById("site-prev-name").innerText = d.name; renderSwatches();
-    }catch(e){}
-}
-async function saveSite(){
-    const name = document.getElementById("site-name").value.trim();
-    const accent = document.getElementById("site-accent").value;
-    const custom = accent.toLowerCase() !== (_themeColors[_siteTheme] || "").toLowerCase();
-    try{
-        const r = await fetch("/api/admin/site", {method:"POST", headers:{"Content-Type":"application/json"},
-            body: JSON.stringify({name, theme:_siteTheme, accent: custom ? accent : ""})});
-        const d = await r.json();
-        if(d.ok){ toast("Saved! Reloading with new look…", "success"); setTimeout(()=>location.reload(), 700); }
-        else toast(d.error || "Failed", "error");
-    }catch(e){ toast("Network error", "error"); }
-}
-document.addEventListener("input", e => { if(e.target.id === "site-name") document.getElementById("site-prev-name").innerText = e.target.value || "—"; });
-loadSite();
-
-
-// ---------- Owner bot pool ----------
-async function poolLoad(body){
-    try{
-        const r = await fetch("/api/admin/pool", body ? {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)} : undefined);
-        const d = await r.json(); if(!d.ok) return;
-        document.getElementById("pool-stats").innerText = d.free + " FREE • " + d.in_use + " IN USE • " + d.total + " TOTAL";
-        document.getElementById("pool-list").innerHTML = d.bots.map(b =>
-            '<span class="adm-chip-btn" style="cursor:default;gap:8px">' + b.uid + (b.in_use ? ' • in use' : '') +
-            ' <i class="fa-solid fa-xmark" style="cursor:pointer" onclick="poolRemove(\'' + b.uid + '\')"></i></span>').join("");
-    }catch(e){}
-}
-async function poolAdd(){ const t = document.getElementById("pool-text").value; if(!t.trim()) return; await poolLoad({action:"add", text:t}); document.getElementById("pool-text").value = ""; toast("Bots added to pool","success"); }
-async function poolRemove(uid){ await poolLoad({action:"remove", uid}); }
-async function poolClear(){ if(!confirm("Remove ALL bots from the pool?")) return; await poolLoad({action:"clear"}); }
-
-
-// ---------- Reviews moderation ----------
-async function revLoad(body){
-    try{
-        const r = await fetch("/api/admin/reviews", body ? {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)} : undefined);
-        const d = await r.json(); if(!d.ok) return;
-        document.getElementById("rev-total").innerText = d.total + " REVIEWS";
-        const box = document.getElementById("rev-list"); box.textContent = "";
-        d.rows.forEach(x => {
-            const row = document.createElement("div"); row.className = "tx-row"; row.style.cssText = "display:flex;gap:12px;align-items:center;padding:10px 12px;margin-bottom:8px;border-radius:14px";
-            if(x.image){ const im = document.createElement("img"); im.src = x.image; im.style.cssText = "width:52px;height:52px;object-fit:cover;border-radius:10px"; row.appendChild(im); }
-            const info = document.createElement("div"); info.style.cssText = "flex:1;min-width:0";
-            const a = document.createElement("div"); a.style.fontWeight = "800"; a.textContent = x.name + "  " + "★".repeat(x.stars) + (x.by ? "  (@" + x.by + ")" : "");
-            const b = document.createElement("div"); b.style.cssText = "font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"; b.textContent = x.text || "(photo only)";
-            info.appendChild(a); info.appendChild(b); row.appendChild(info);
-            const del = document.createElement("button"); del.className = "adm-chip-btn danger"; del.type = "button"; del.textContent = "Delete";
-            del.onclick = () => { if(confirm("Delete this review?")) revLoad({action:"delete", id:x.id}); };
-            row.appendChild(del); box.appendChild(row);
-        });
-        if(!d.rows.length) box.textContent = "No reviews yet.";
-    }catch(e){}
-}
-
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function toast(msg, type="info"){
     const w = document.getElementById("toast-wrap");
@@ -627,9 +503,6 @@ window.addEventListener("scroll", ()=>{ if(window.innerWidth <= 768) _admTouchUn
 function showAdminContent(){
     document.getElementById("login-screen").style.display = "none";
     document.getElementById("admin-content").style.display = "block";
-    loadSite();
-    poolLoad();
-    revLoad();
     refreshAll();
     setInterval(()=>{
         if(document.visibilityState !== "visible") return;
@@ -1059,6 +932,5 @@ document.getElementById("pw-toggle").addEventListener("click",()=>{
     password.type=visible?"text":"password";button.setAttribute("aria-pressed",String(visible));button.setAttribute("aria-label",visible?"Hide password":"Show password");button.innerHTML=visible?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';
 });
 </script>
-<script src="/assets/premium.js?v=5" defer></script>
 </body>
 </html>
